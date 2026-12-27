@@ -19,6 +19,19 @@ Through the gateway (what a user calls):
 | `GET http://localhost:8080/app1/standalone`  | APP1      | Returns a static string, no downstream call                     |
 | `GET http://localhost:8080/app2/data`        | APP2      | Returns a static string (also callable by App1)                 |
 
+## Queue, topic and table
+
+App1 also makes one round trip against each cloud resource, to test a deployment:
+
+| Endpoint | AWS | Azure |
+|---|---|---|
+| `GET /app1/cloud/queue` | SQS send and receive | Service Bus queue send and receive |
+| `GET /app1/cloud/topic` | SNS publish | Service Bus topic send and receive |
+| `GET /app1/cloud/table` | DynamoDB write and read | Cosmos DB write and read |
+
+Each returns 503 until its connection settings are present, so they do not work in a plain local run.
+They are unauthenticated and write on every call: deploy only for testing, and destroy afterwards.
+
 ## Flow
 
 ```

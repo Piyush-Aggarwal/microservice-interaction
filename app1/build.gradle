@@ -2,4 +2,14 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
     implementation 'org.springframework.cloud:spring-cloud-starter-loadbalancer'
+
+    // Queue, topic and table round trips (CloudResourcesController). Both clouds' SDKs are here so
+    // the same build can be deployed to either; the environment decides which one is used.
+    implementation platform('software.amazon.awssdk:bom:2.29.52')
+    implementation 'software.amazon.awssdk:sqs'
+    implementation 'software.amazon.awssdk:sns'
+    implementation 'software.amazon.awssdk:dynamodb'
+    implementation platform('com.azure:azure-sdk-bom:1.2.31')
+    implementation 'com.azure:azure-messaging-servicebus'
+    implementation 'com.azure:azure-cosmos'
 }
